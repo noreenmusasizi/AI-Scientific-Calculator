@@ -1,4 +1,7 @@
+import re
 from app.engine.trigonometry import functions as trig
+from app.engine.history import CalculatorHistory
+from app.engine.memory.functions import CalculatorMemory
 from app.engine.physical_constants import functions as physical_constants
 from app.engine.constants import functions as constants
 from app.engine.number_formatting import functions as number_formatting
@@ -34,6 +37,7 @@ class CalculatorEngine:
         self.history = CalculatorHistory()
         self.keyboard = CalculatorKeyboard(self.history)
         self.display = CalculatorDisplay(modes)
+        self.memory = CalculatorMemory()
 
         self.operations = {
             # Trigonometry
@@ -345,22 +349,52 @@ class CalculatorEngine:
 
         return self.operations[operation](*args, **kwargs)
 
-
     def evaluate(self, expression):
-        return parse_expression(expression, modes.angle_mode)
+        variables = self.memory.get_all()
 
-    def submit_expression(self):
-        """Evaluate the keyboard expression and save it to history."""
+        last_answer = self.get_last_answer()
 
-        expression = self.keyboard.get_expression()
+        if re.search(r"\bAns\b", expression) and last_answer is None:
+            raise ValueError("Ans is not available. Perform a calculation first.")
+
+        if last_answer is not None:
+            variables["Ans"] = last_answer
+
+        return parse_expression(
+            expression,
+            modes.angle_mode,
+            variables=variables,
+        )
+
+    def submit_expression(self, expression=None):
+        """Evaluate expressions and handle variable assignment."""
+
+        if expression is None:
+            expression = self.keyboard.get_expression()
 
         if not expression.strip():
             raise ValueError("Expression cannot be empty.")
+
+        assignment = re.fullmatch(
+            r"\s*([A-FXYM])\s*=(?!=)\s*(.+)\s*",
+            expression,
+            re.IGNORECASE,
+        )
+
+        if assignment:
+            register = assignment.group(1).upper()
+            value_expression = assignment.group(2)
+
+            result = self.evaluate(value_expression)
+            self.store_memory(register, result)
+
+            return result
 
         result = self.evaluate(expression)
         self.history.add_calculation(expression, result)
 
         return result
+
 
     def format_result(self, result):
         """Format a result using the selected display settings."""
@@ -390,6 +424,36 @@ class CalculatorEngine:
 
     def get_modes(self):
         return modes.get_settings()
+
+    # Calculator memory operations
+
+    def store_memory(self, register, value):
+        """Store a value in a memory register."""
+        return self.memory.store(register, value)
+
+    def recall_memory(self, register):
+        """Recall a value from a memory register."""
+        return self.memory.recall(register)
+
+    def add_memory(self, value, register="M"):
+        """Add a value to a memory register."""
+        return self.memory.add(value, register)
+
+    def subtract_memory(self, value, register="M"):
+        """Subtract a value from a memory register."""
+        return self.memory.subtract(value, register)
+
+    def clear_memory(self, register):
+        """Clear one memory register."""
+        return self.memory.clear(register)
+
+    def clear_all_memory(self):
+        """Clear all memory registers."""
+        return self.memory.clear_all()
+
+    def get_memory(self):
+        """Return all memory registers."""
+        return self.memory.get_all()
 
     def set_angle_mode(self, mode):
         modes.set_angle_mode(mode)

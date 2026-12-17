@@ -38,7 +38,7 @@ def from_radians(angle, mode):
     return angle
 
 
-def parse_expression(expression, mode="RAD"):
+def parse_expression(expression, mode="RAD", variables=None):
     """Convert a mathematical string into a SymPy expression."""
 
     if not isinstance(expression, str) or not expression.strip():
@@ -91,6 +91,27 @@ def parse_expression(expression, mode="RAD"):
         "abs": sp.Abs,
         "factorial": sp.factorial,
     }
+
+    if variables is not None:
+        if not isinstance(variables, dict):
+            raise ValueError("Variables must be provided as a dictionary.")
+
+        for name, value in variables.items():
+            if not isinstance(name, str) or not name.isidentifier():
+                raise ValueError(f"Invalid variable name: {name}")
+
+            if not isinstance(value, (int, float, sp.Number)):
+                raise ValueError(f"Invalid value for variable: {name}")
+
+            functions[name] = value
+
+    if variables is not None:
+        allowed_variables = set(variables)
+
+        for symbol in expression.replace("^", "**").split():
+            if symbol.isalpha() and symbol.isupper():
+                if symbol not in allowed_variables:
+                    raise ValueError(f"Undefined variable: {symbol}")
 
     try:
         return parse_expr(

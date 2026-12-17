@@ -8,13 +8,13 @@ class CalculatorKeyboard:
     def input_key(self, key):
         """Process a key pressed by the user."""
 
-        allowed_keys = "0123456789+-*/().^%"
+        allowed_keys = "0123456789+-*/().^%=ABCDEFXYM"
 
         if not isinstance(key, str):
             raise TypeError("Key must be a string.")
 
-        if key in allowed_keys:
-            self.expression += key
+        if key.upper() in allowed_keys:
+            self.expression += key.upper()
             return self.expression
 
         if key == " ":
@@ -58,7 +58,4 @@ class CalculatorKeyboard:
         if not self.expression.strip():
             raise ValueError("Expression cannot be empty.")
 
-        result = calculator.evaluate(self.expression)
-        calculator.history.add_calculation(self.expression, result)
-
-        return result
+        return calculator.submit_expression(self.expression)

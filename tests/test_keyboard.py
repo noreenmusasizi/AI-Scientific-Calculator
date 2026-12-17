@@ -85,4 +85,4 @@ def test_unsupported_key():
     keyboard = CalculatorKeyboard()
 
     with pytest.raises(ValueError):
-        keyboard.input_key("X")
+        keyboard.input_key("z")
