@@ -1,0 +1,222 @@
+/* General page styling */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #172554, #0f172a);
+    color: #f8fafc;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Main calculator card */
+.calculator-card {
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Header */
+.calculator-card h3 {
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+}
+
+/* Display */
+.display-section {
+    background: #0b1220;
+    border: 1px solid #334155;
+}
+
+.display-section span {
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.expression-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #334155;
+    border-radius: 0;
+    color: #e2e8f0;
+    font-size: 20px;
+    text-align: right;
+    box-shadow: none !important;
+}
+
+.expression-input:focus {
+    background: transparent;
+    color: #ffffff;
+    border-bottom-color: #38bdf8;
+}
+
+.expression-input::placeholder {
+    color: #64748b;
+}
+
+.result-display {
+    min-height: 55px;
+    color: #38bdf8;
+    font-size: 34px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Keypad layout */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.keypad .btn {
+    min-height: 55px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.keypad .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.keypad .btn:active {
+    transform: scale(0.96);
+}
+
+/* Number buttons */
+.btn-number {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+}
+
+.btn-number:hover {
+    background: #475569;
+    color: white;
+}
+
+/* Scientific buttons */
+.btn-scientific {
+    background: #263b53;
+    color: #7dd3fc;
+    border: 1px solid #36516d;
+}
+
+.btn-scientific:hover {
+    background: #31516e;
+    color: white;
+}
+
+/* Operators */
+.btn-operator {
+    background: #164e63;
+    color: #67e8f9;
+    border: 1px solid #0e7490;
+}
+
+.btn-operator:hover {
+    background: #0e7490;
+    color: white;
+}
+
+/* History */
+.history-section {
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+}
+
+.history-section h5 {
+    color: #e2e8f0;
+}
+
+.history-list {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 12px;
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* AI button */
+#ai-button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    background: #38bdf8;
+    transition: all 0.2s ease;
+}
+
+#ai-button:hover {
+    background: #0ea5e9;
+    transform: translateY(-2px);
+}
+
+/* Responsive layout */
+@media (max-width: 480px) {
+    .keypad {
+        gap: 7px;
+    }
+
+    .keypad .btn {
+        min-height: 47px;
+        padding: 5px;
+        font-size: 13px;
+    }
+
+    .result-display {
+        font-size: 27px;
+    }
+
+    .calculator-card {
+        border-radius: 15px;
+    }
+}
+
+
+/* Variable buttons */
+.variable-section {
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.variable-keypad {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.btn-variable {
+    min-height: 42px;
+    background: #164e63;
+    color: #67e8f9;
+    border: 1px solid #0e7490;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.btn-variable:hover {
+    background: #0e7490;
+    color: white;
+}
+
+@media (max-width: 480px) {
+    .variable-keypad {
+        gap: 5px;
+    }
+
+    .btn-variable {
+        min-height: 38px;
+        padding: 4px;
+        font-size: 13px;
+    }
+}

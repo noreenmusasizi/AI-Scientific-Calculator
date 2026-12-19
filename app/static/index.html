@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Scientific Calculator</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-lg-7 col-xl-6">
+
+            <div class="calculator-card p-3 p-md-4">
+
+                <!-- Header -->
+                <header class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+                        <h3 class="fw-bold mb-1">
+                            AI Scientific Calculator
+                        </h3>
+
+                        <small class="text-secondary">
+                            Advanced Mathematics Engine
+                        </small>
+                    </div>
+
+                    <button
+                        class="btn btn-info text-dark fw-semibold"
+                        id="ai-button"
+                    >
+                        AI Assistant
+                    </button>
+
+                </header>
+
+                <!-- Display -->
+                <section class="display-section p-3 rounded-3 mb-3">
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span id="angle-mode">RAD</span>
+                        <span id="display-mode">NORM</span>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="expression"
+                        class="form-control expression-input"
+                        placeholder="Enter expression"
+                        autocomplete="off"
+                    >
+
+                    <div id="result" class="result-display mt-3">
+                        0
+                    </div>
+
+                </section>
+
+                <!-- Angle Modes -->
+                <div class="btn-group w-100 mb-3" role="group">
+
+                    <button class="btn btn-outline-info" data-mode="DEG">
+                        DEG
+                    </button>
+
+                    <button class="btn btn-outline-info" data-mode="RAD">
+                        RAD
+                    </button>
+
+                    <button class="btn btn-outline-info" data-mode="GRAD">
+                        GRAD
+                    </button>
+
+                </div>
+
+                <!-- Variable Keys -->
+                <section class="variable-section mb-3">
+
+                    <small class="text-secondary d-block mb-2">
+                        VARIABLES
+                    </small>
+
+                    <div class="variable-keypad">
+
+                        <button class="btn btn-variable">A</button>
+                        <button class="btn btn-variable">B</button>
+                        <button class="btn btn-variable">C</button>
+                        <button class="btn btn-variable">D</button>
+                        <button class="btn btn-variable">X</button>
+                        <button class="btn btn-variable">Y</button>
+                        <button class="btn btn-variable">M</button>
+
+                    </div>
+
+                </section>
+
+                <!-- Scientific Keypad -->
+                <section class="keypad">
+
+                    <button class="btn btn-scientific">sin</button>
+                    <button class="btn btn-scientific">cos</button>
+                    <button class="btn btn-scientific">tan</button>
+                    <button class="btn btn-scientific">sqrt</button>
+                    <button class="btn btn-danger" id="clear">AC</button>
+
+                    <button class="btn btn-scientific">log</button>
+                    <button class="btn btn-scientific">ln</button>
+                    <button class="btn btn-scientific">exp</button>
+                    <button class="btn btn-scientific">^</button>
+                    <button class="btn btn-danger" id="delete">DEL</button>
+
+                    <button class="btn btn-number">7</button>
+                    <button class="btn btn-number">8</button>
+                    <button class="btn btn-number">9</button>
+                    <button class="btn btn-operator">/</button>
+                    <button class="btn btn-scientific">(</button>
+
+                    <button class="btn btn-number">4</button>
+                    <button class="btn btn-number">5</button>
+                    <button class="btn btn-number">6</button>
+                    <button class="btn btn-operator">*</button>
+                    <button class="btn btn-scientific">)</button>
+
+                    <button class="btn btn-number">1</button>
+                    <button class="btn btn-number">2</button>
+                    <button class="btn btn-number">3</button>
+                    <button class="btn btn-operator">-</button>
+                    <button class="btn btn-scientific">pi</button>
+
+                    <button class="btn btn-number">0</button>
+                    <button class="btn btn-number">.</button>
+                    <button class="btn btn-operator">+</button>
+                    <button class="btn btn-scientific">Ans</button>
+                    <button class="btn btn-success" id="calculate">=</button>
+
+                </section>
+
+                <!-- Calculator Memory -->
+                <section class="memory-section mt-4 p-3 rounded-3">
+
+                    <h5 class="fw-bold mb-3">
+                        Calculator Memory
+                    </h5>
+
+                    <div class="row g-2 mb-3">
+
+                        <div class="col-4">
+
+                            <label
+                                for="memory-register"
+                                class="form-label"
+                            >
+                                Register
+                            </label>
+
+                            <select
+                                id="memory-register"
+                                class="form-select"
+                            >
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="X">X</option>
+                                <option value="Y">Y</option>
+                                <option value="M">M</option>
+                            </select>
+
+                        </div>
+
+                        <div class="col-8">
+
+                            <label
+                                for="memory-value"
+                                class="form-label"
+                            >
+                                Value
+                            </label>
+
+                            <input
+                                type="number"
+                                id="memory-value"
+                                class="form-control"
+                                placeholder="Enter a value"
+                                step="any"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- Memory Operations -->
+                    <div class="row g-2">
+
+                        <div class="col-4">
+                            <button
+                                class="btn btn-primary w-100"
+                                id="memory-store"
+                            >
+                                MS
+                            </button>
+                        </div>
+
+                        <div class="col-4">
+                            <button
+                                class="btn btn-info w-100"
+                                id="memory-recall"
+                            >
+                                MR
+                            </button>
+                        </div>
+
+                        <div class="col-4">
+                            <button
+                                class="btn btn-success w-100"
+                                id="memory-add"
+                            >
+                                M+
+                            </button>
+                        </div>
+
+                        <div class="col-4">
+                            <button
+                                class="btn btn-warning w-100"
+                                id="memory-subtract"
+                            >
+                                M−
+                            </button>
+                        </div>
+
+                        <div class="col-4">
+                            <button
+                                class="btn btn-danger w-100"
+                                id="memory-clear"
+                            >
+                                MC
+                            </button>
+                        </div>
+
+                        <div class="col-4">
+                            <button
+                                class="btn btn-secondary w-100"
+                                id="memory-clear-all"
+                            >
+                                Clear All
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="memory-status"
+                        class="mt-3 small text-secondary"
+                    >
+                        Memory ready.
+                    </div>
+
+                </section>
+
+                <!-- History -->
+                <section class="history-section mt-4">
+
+                    <h5 class="fw-bold mb-3">
+                        Calculation History
+                    </h5>
+
+                    <div id="history" class="history-list">
+                        No calculations yet.
+                    </div>
+
+                </section>
+
+                <!-- Footer -->
+                <footer class="text-center mt-4">
+
+                    <small class="text-secondary">
+                        AI Scientific Calculator — Development Prototype
+                    </small>
+
+                </footer>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Calculator JavaScript -->
+<script src="/static/js/calculator.js"></script>
+
+</body>
+</html>
